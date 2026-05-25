@@ -218,6 +218,12 @@ def main() -> None:
     else:
         logger.warning("No TELEGRAM_ALLOWED_USER_ID set — bot is OPEN to anyone")
 
+    # ============================================================
+    # VERSION MARKER: webhook-fix-v2
+    # If you see this line in the logs, the new code is deployed.
+    # ============================================================
+    logger.info("==== VERSION CHECK: webhook-fix-v2 ====")
+
     # Diagnostic: log the webhook config state to make troubleshooting easier.
     logger.info("WEBHOOK_URL env var raw value: %r", os.getenv("WEBHOOK_URL"))
     logger.info("WEBHOOK_URL after strip: %r", WEBHOOK_URL)
