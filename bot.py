@@ -218,6 +218,11 @@ def main() -> None:
     else:
         logger.warning("No TELEGRAM_ALLOWED_USER_ID set — bot is OPEN to anyone")
 
+    # Diagnostic: log the webhook config state to make troubleshooting easier.
+    logger.info("WEBHOOK_URL env var raw value: %r", os.getenv("WEBHOOK_URL"))
+    logger.info("WEBHOOK_URL after strip: %r", WEBHOOK_URL)
+    logger.info("PORT env var: %s", PORT)
+
     if WEBHOOK_URL:
         # Webhook mode — used in production (e.g. OnDemand Serverless).
         # Telegram pushes updates to <WEBHOOK_URL>/<TELEGRAM_BOT_TOKEN>.
